@@ -1,0 +1,16 @@
+[Unit]
+Description=DataDams lead API (contact form → email)
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+WorkingDirectory=/var/www/datadams/server
+EnvironmentFile=/var/www/datadams/server/.env
+ExecStart=/usr/bin/node /var/www/datadams/server/index.js
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

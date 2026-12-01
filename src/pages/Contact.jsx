@@ -11,7 +11,6 @@ import { scrollToTarget } from '../lib/lenis.js'
 import usePageMeta from '../hooks/usePageMeta.js'
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
-const PRESET = { demo: 'Commerce Intelligence demo', audit: 'Free data audit' }
 
 function validate(v) {
   const e = {}
@@ -37,9 +36,10 @@ function Field({ id, label, error, children }) {
 }
 
 export default function Contact() {
-  usePageMeta('Contact', 'Tell us where your data is stuck. We reply within one working day.')
+  usePageMeta()
   const [params] = useSearchParams()
-  const [v, setV] = useState({ name: '', email: '', company: '', type: PRESET[params.get('type')] || ENQUIRY_TYPES[0], message: '', consent: false, website: '' })
+  const initialType = ENQUIRY_TYPES.includes(params.get('type')) ? params.get('type') : ENQUIRY_TYPES[0]
+  const [v, setV] = useState({ name: '', email: '', company: '', type: initialType, message: '', consent: false, website: '' })
   const [touched, setTouched] = useState({})
   const [status, setStatus] = useState('idle')
   const errors = useMemo(() => validate(v), [v])
@@ -58,42 +58,51 @@ export default function Contact() {
     setTouched({ name: true, email: true, message: true, consent: true })
     const first = ['name', 'email', 'message', 'consent'].find((k) => errors[k])
     if (first) { document.getElementById(`c-${first}`)?.focus(); return }
-    if (v.website) { setStatus('done'); return } // honeypot
+    if (v.website) { setStatus('done'); return }
     setStatus('loading')
     try {
       const { website: _hp, ...lead } = v
       await submitLead({ kind: 'enquiry', ...lead })
       setStatus('done')
-      setTimeout(() => scrollToTarget('.ct-form', { offset: -100 }), 350)
+      setTimeout(() => scrollToTarget('.ct-form', { offset: -100 }), 250)
     } catch { setStatus('error') }
   }
 
   return (
     <Page>
-      <section className="phero contact">
+      <section className="phero">
+        <div className="wrap">
+          <motion.p className="label" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>Contact</motion.p>
+          <SplitText as="h1" className="h1" text="Get clear reports for *your brand.*" onMount delay={0.05} />
+          <motion.p className="lede" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, duration: 0.7, ease: EASE }}>
+            Tell us which platforms you sell and advertise on. We reply within one working day and start with a free data check.
+          </motion.p>
+        </div>
+      </section>
+
+      <section className="ct-sec">
         <div className="wrap ct-grid">
-          <div className="ct-copy">
-            <motion.p className="label" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6 }}>Contact</motion.p>
-            <SplitText as="h1" className="h1" text="Tell us where your data is *stuck.*" onMount delay={0.5} />
-            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1, duration: 1, ease: EASE }}>
-              <p className="lede">Which tools you use, and what you wish you knew. A real person replies within one working day.</p>
-              <ol className="ct-next">
-                <li><span className="num">01</span>We reply and suggest a time.</li>
-                <li><span className="num">02</span>A short call about your tools and goals.</li>
-                <li><span className="num">03</span>A written list of gaps and quick wins.</li>
-              </ol>
-              <a className="ct-mail" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}<ArrowUpRight /></a>
-            </motion.div>
+          <div>
+            <h2 className="s-title" style={{ fontSize: 'clamp(26px, 3vw, 36px)' }}>
+              <span className="ink">What happens</span>
+              <span className="blue">next</span>
+            </h2>
+            <ol className="ct-next">
+              <li><span className="num">01</span>We reply within one working day.</li>
+              <li><span className="num">02</span>A short call about your platforms and the questions you want answered.</li>
+              <li><span className="num">03</span>A free data check and a plan for your first reports.</li>
+            </ol>
+            <a className="ct-mail" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}<ArrowUpRight /></a>
           </div>
 
-          <motion.div className="ct-form" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.8, duration: 1, ease: EASE }}>
+          <motion.div className="ct-form" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.65, ease: EASE }}>
             <AnimatePresence mode="wait">
               {status === 'done' ? (
-                <motion.div key="ok" className="ct-ok" role="status" initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.6, ease: EASE }}>
-                  <motion.span className="ct-tick" initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 260, damping: 16, delay: 0.15 }}><Check /></motion.span>
+                <motion.div key="ok" className="ct-ok" role="status" initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.45, ease: EASE }}>
+                  <motion.span className="ct-tick" initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 260, damping: 16 }}><Check /></motion.span>
                   <h2 className="h3">Thank you, {v.name.split(' ')[0] || 'there'}.</h2>
-                  <p>Your message is in. We’ll reply to <b>{v.email}</b> within one working day.</p>
-                  <Link to="/solutions" className="link">Meanwhile, explore Commerce Intelligence<ArrowRight /></Link>
+                  <p className="small">Your message is recorded. We’ll follow up with <b>{v.email}</b> within one working day.</p>
+                  <Link to="/reports" className="link">Explore the reports<ArrowRight /></Link>
                 </motion.div>
               ) : (
                 <motion.form key="form" onSubmit={submit} noValidate exit={{ opacity: 0, y: -10 }}>
@@ -104,7 +113,7 @@ export default function Contact() {
                   <Field id="c-company" label="Company"><input {...bind('company')} autoComplete="organization" /></Field>
 
                   <fieldset className="chips">
-                    <legend>I’m interested in</legend>
+                    <legend>What are you looking for?</legend>
                     {ENQUIRY_TYPES.map((t) => (
                       <label key={t} className={`chip ${v.type === t ? 'on' : ''}`}>
                         <input type="radio" name="type" value={t} checked={v.type === t} onChange={() => setV((s) => ({ ...s, type: t }))} />
@@ -113,8 +122,8 @@ export default function Contact() {
                     ))}
                   </fieldset>
 
-                  <Field id="c-message" label="What’s going on? *" error={show('message')}>
-                    <textarea {...bind('message')} rows={4} placeholder="e.g. We sell on Shopify and Amazon and can’t see real profit per channel." />
+                  <Field id="c-message" label="Which platforms do you use? *" error={show('message')}>
+                    <textarea {...bind('message')} rows={4} placeholder="e.g. We sell on Shopify and Amazon and run Meta ads. We want to know our real profit on each platform." />
                   </Field>
 
                   <div className="hp" aria-hidden="true">

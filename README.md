@@ -6,7 +6,13 @@ partner deck and HTML drafts in the parent folder.
 ## Run
     npm install
     npm run dev       # http://localhost:5173
-    npm run build     # production build → dist/
+    npm run build     # build + prerender every page to HTML (SEO) + sitemap.xml/robots.txt → dist/
+
+Lead form API (emails leads to datadams032@gmail.com): `cd server && npm install && npm start`
+(port 8787; Vite proxies `/api` to it in dev). Without SMTP settings it runs in dry-run mode.
+
+Deploying to the Hostinger VPS: see `deploy/DEPLOY.md`.
+SEO titles/descriptions per page: `src/seo.js`. Live domain is passed at build time as `VITE_SITE_URL`.
 
 ## Design
 - Paper background `#FAFAF8`, ink `#0B0D12`, single cobalt accent `#2D5BFF`
@@ -22,12 +28,21 @@ partner deck and HTML drafts in the parent folder.
 - Pinned "How it works" story: sources scatter → align → report → AI answer (`Story.jsx`)
 - 3D-tilt product preview, sideways-scrolling journey on /product, auto-hiding header
 
+## Message (keep every page on it)
+DataDams connects the platforms an online brand sells and advertises on, refines
+the raw data, and delivers a clear report for each platform plus one combined
+view of real profit. Tagline: **Turn data into growth.**
+Flow used in copy and diagrams: Connect → Refine → Report → Grow.
+
 ## Pages
-`/` · `/services` · `/solutions` (Commerce Intelligence) · `/product` (SaaS + waitlist) · `/about` · `/contact` (`?type=demo|audit` preselects) · `/privacy` `/terms` `/cookies` (drafts)
+`/` · `/how-it-works` · `/reports` (sample demo at `#demo`) · `/platforms` (connectors + data safety) · `/about` · `/contact` (`?type=<enquiry type>` preselects) · `/privacy` `/terms` `/cookies` (drafts)
+Old URLs `/services`, `/solutions`, `/product` redirect to the new pages.
 
 ## Edit
 - All copy: `src/data/content.js`
 - Contact email: `CONTACT_EMAIL` in the same file
-- Form destination: set `VITE_LEAD_ENDPOINT` in `.env` (until then submissions are simulated — `src/data/submitLead.js`)
+- Form destination: `/api/lead` → `server/index.js` (override with `VITE_LEAD_ENDPOINT`)
+- Logo: `public/brand/` (SVG + PNG icons + social share image) and `src/components/Logo.jsx`
 
 Content rule: no invented clients, results or testimonials; sample figures are labelled.
+All sample figures come from `SAMPLE` in `content.js` (one fictional brand, 30 days, INR) so diagrams agree across pages.

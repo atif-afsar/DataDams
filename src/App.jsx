@@ -1,12 +1,12 @@
 import { useEffect } from 'react'
-import { Routes, Route, useLocation } from 'react-router-dom'
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { AnimatePresence, MotionConfig } from 'motion/react'
 import { startLenis, stopLenis, scrollToTarget } from './lib/lenis.js'
 import Header from './components/Header.jsx'
 import Home from './pages/Home.jsx'
-import Services from './pages/Services.jsx'
-import Solutions from './pages/Solutions.jsx'
-import Product from './pages/Product.jsx'
+import HowItWorks from './pages/HowItWorks.jsx'
+import Reports from './pages/Reports.jsx'
+import Platforms from './pages/Platforms.jsx'
 import About from './pages/About.jsx'
 import Contact from './pages/Contact.jsx'
 import Legal from './pages/Legal.jsx'
@@ -23,9 +23,13 @@ export default function App() {
       <AnimatePresence mode="wait" onExitComplete={() => scrollToTarget(0, { immediate: true, offset: 0 })}>
         <Routes location={location} key={location.pathname}>
           <Route path="/" element={<Home />} />
-          <Route path="/services" element={<Services />} />
-          <Route path="/solutions" element={<Solutions />} />
-          <Route path="/product" element={<Product />} />
+          <Route path="/how-it-works" element={<HowItWorks />} />
+          <Route path="/reports" element={<Reports />} />
+          <Route path="/platforms" element={<Platforms />} />
+          {/* Old URLs from the previous site structure */}
+          <Route path="/services" element={<Navigate to="/how-it-works" replace />} />
+          <Route path="/solutions" element={<Navigate to="/reports" replace />} />
+          <Route path="/product" element={<Navigate to="/platforms" replace />} />
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/privacy" element={<Legal kind="privacy" />} />

@@ -1,0 +1,12 @@
+{
+  "name": "DataDams — Turn Data Into Growth",
+  "short_name": "DataDams",
+  "icons": [
+    { "src": "/brand/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/brand/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ],
+  "theme_color": "#1f50e6",
+  "background_color": "#050814",
+  "display": "standalone",
+  "start_url": "/"
+}

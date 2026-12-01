@@ -1,149 +1,199 @@
 import { Link } from 'react-router-dom'
-import { motion, useScroll, useTransform } from 'motion/react'
-import { ArrowRight, ArrowDown } from 'lucide-react'
-import { useRef } from 'react'
+import { motion } from 'motion/react'
+import { ArrowRight } from 'lucide-react'
 import Page from '../components/Page.jsx'
-import FlowField from '../components/FlowField.jsx'
-import Story from '../components/Story.jsx'
-import { SplitText, ScrollWords, Reveal, Magnetic, Marquee, Stagger, Line } from '../components/motion.jsx'
-import { item, EASE } from '../lib/anim.js'
-import { ServiceIndex, Tilt, ProductPreview, Clocks, Closing } from '../components/Blocks.jsx'
-import { HERO, STATEMENT, TECH, QUESTIONS, PRINCIPLES, START } from '../data/content.js'
-import { scrollToTarget } from '../lib/lenis.js'
+import HeroIsometric from '../components/HeroIsometric.jsx'
+import CapabilitiesGrid from '../components/CapabilitiesGrid.jsx'
+import DigestShowcase from '../components/DigestShowcase.jsx'
+import { SplitButton, Closing } from '../components/Blocks.jsx'
+import { Reveal } from '../components/motion.jsx'
+import { HERO } from '../data/content.js'
 import usePageMeta from '../hooks/usePageMeta.js'
 
-function Hero() {
-  const ref = useRef(null)
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
-  const y = useTransform(scrollYProgress, [0, 1], [0, -80])
-  const fade = useTransform(scrollYProgress, [0, 0.7], [1, 0])
+const EASE = [0.22, 1, 0.36, 1]
 
-  return (
-    <section className="hero" ref={ref}>
-      <motion.div className="wrap hero-top" style={{ y, opacity: fade }}>
-        <motion.p className="label" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6, duration: 0.8 }}>
-          {HERO.eyebrow}
-        </motion.p>
-        <SplitText as="h1" className="display hero-title" text={`${HERO.title.join(' ')} *${HERO.accent}*`} onMount delay={0.55} stagger={0.08} />
-        <div className="hero-row">
-          <motion.p className="lede" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.05, duration: 1, ease: EASE }}>
-            {HERO.sub}
-          </motion.p>
-          <motion.div className="hero-cta" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.2, duration: 1, ease: EASE }}>
-            <Magnetic><Link to="/contact" className="btn btn-ink">{HERO.primary}<ArrowRight /></Link></Magnetic>
-            <button className="btn btn-line" onClick={() => scrollToTarget('#how', { offset: 0 })}>{HERO.secondary}<ArrowDown /></button>
-          </motion.div>
-        </div>
-      </motion.div>
-
-      <motion.div className="hero-flow" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.9, duration: 1.6 }}>
-        <FlowField />
-        <span className="flow-cap l">Scattered sources</span>
-        <span className="flow-cap m">DataDams</span>
-        <span className="flow-cap r">One clean layer</span>
-      </motion.div>
-    </section>
-  )
-}
+const STACK_LOGOS = [
+  {
+    name: 'Shopify',
+    icon: (
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M16.8 6.4l-1-.2c-.3-.9-1.1-1.5-2-1.5-.3 0-.6.1-.9.2-.4-.7-1-1.1-1.7-1.1-1.6 0-2.5 1.7-2.8 3l-2 .6c-.5.2-.5.2-.6.7L4 19.3l11.2 2.1 5-1.1-3.4-13.9zM13.5 5.8c.3 0 .5.1.7.3-.6.2-1.2.4-1.8.6.2-.5.6-.9 1.1-.9z" />
+      </svg>
+    ),
+  },
+  {
+    name: 'Amazon',
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" aria-hidden="true">
+        <path d="M5 15.5c4.2 3.2 9.8 3.2 14 0" />
+        <path d="M16.5 13.8l2.8 1.5-1.4 2.7" />
+        <path d="M8.5 11.5V8a3.5 3.5 0 0 1 7 0v3.5M8.5 10h7" />
+      </svg>
+    ),
+  },
+  {
+    name: 'Meta Ads',
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M7.5 16.5c-2 0-3.5-1.7-3.5-4.3C4 9 6 6.5 8.4 6.5c2 0 3.2 1.8 4.1 4.2.9-2.4 2.1-4.2 4.1-4.2 2.4 0 4.4 2.5 4.4 5.7 0 2.6-1.5 4.3-3.5 4.3-1.8 0-3-1.5-4-3.7-1 2.2-2.2 3.7-4 3.7z" />
+      </svg>
+    ),
+  },
+  {
+    name: 'Google Ads',
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M5.5 17.5L11.5 6.5" />
+        <path d="M18.5 17.5L12.5 6.5" />
+        <circle cx="5.5" cy="17.5" r="2.2" />
+      </svg>
+    ),
+  },
+  {
+    name: 'Flipkart & Myntra',
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M5 8h14l-1.2 11.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8z" />
+        <path d="M9 10V7a3 3 0 0 1 6 0v3" />
+      </svg>
+    ),
+  },
+]
 
 export default function Home() {
-  usePageMeta(null, 'DataDams connects the tools your business runs on, makes every number reconcile, and puts the answers one question away.')
+  usePageMeta()
 
   return (
     <Page>
-      <Hero />
+      {/* ── Section 1: Hero — what DataDams is, in one line ── */}
+      <section className="hero-wrap">
+        <div className="hero-glow" aria-hidden="true" />
 
-      <section className="ticker" aria-label="Technologies we work with">
-        <Marquee items={TECH} />
-      </section>
-
-      <section className="sec statement">
         <div className="wrap">
-          <p className="label">The problem</p>
-          <ScrollWords className="statement-t" text={STATEMENT} />
-        </div>
-      </section>
-
-      <Story />
-
-      <section className="sec">
-        <div className="wrap">
-          <div className="head">
-            <SplitText className="h2" text="Six ways we make data *useful.*" />
-            <Reveal><p className="lede">From the first pipeline to an assistant that answers from your own numbers. Hire us for one piece, or the whole thing.</p></Reveal>
-          </div>
-          <ServiceIndex />
-          <Reveal className="more"><Link to="/services" className="link">All services in detail<ArrowRight /></Link></Reveal>
-        </div>
-      </section>
-
-      <section className="sec commerce">
-        <div className="wrap">
-          <div className="head">
+          <div className="hero-grid">
             <div>
-              <Reveal><p className="label">Commerce Intelligence</p></Reveal>
-              <SplitText className="h2" text="Every channel. / One honest *profit* number." />
-            </div>
-            <Reveal><p className="lede">For online sellers. We bring store, marketplace, ad, payment and shipping data into one governed view, so you finally know what you made.</p></Reveal>
-          </div>
-          <Tilt><ProductPreview /></Tilt>
-          <div className="qs">
-            <Reveal><p className="label">Answered in seconds</p></Reveal>
-            <Stagger as="ul" className="qs-list">
-              {QUESTIONS.map((q) => <motion.li key={q} variants={item}>{q}</motion.li>)}
-            </Stagger>
-            <Reveal><Link to="/solutions" className="btn btn-ink">Explore Commerce Intelligence<ArrowRight /></Link></Reveal>
-          </div>
-        </div>
-      </section>
-
-      <section className="sec rule">
-        <div className="wrap">
-          <div className="head">
-            <SplitText className="h2" text="Trust is the *product.*" />
-            <Reveal><p className="lede">One wrong profit figure costs a customer. So these four rules are not negotiable.</p></Reveal>
-          </div>
-          <Stagger className="pr-grid" gap={0.1}>
-            {PRINCIPLES.map((p, i) => (
-              <motion.div key={p.title} className="pr" variants={item}>
-                <span className="num pr-no">0{i + 1}</span>
-                <h3 className="h3">{p.title}</h3>
-                <p>{p.text}</p>
+              <motion.div
+                className="hero-badges"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.55, ease: EASE, delay: 0.05 }}
+              >
+                <span className="hpill">{HERO.badges[0]}</span>
+                <span className="hpill">
+                  <i className="hpill-dot" /> {HERO.badges[1]}
+                </span>
               </motion.div>
-            ))}
-          </Stagger>
-        </div>
-      </section>
 
-      <section className="sec rule">
-        <div className="wrap">
-          <div className="head">
-            <SplitText className="h2" text="Four markets. One team. *Your* hours." />
-            <Reveal><p className="lede">We work across time zones, so your questions get answered during your business day.</p></Reveal>
+              <h1 className="hero-h1">
+                <motion.span
+                  className="silver"
+                  initial={{ opacity: 0, y: 18 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.65, ease: EASE, delay: 0.14 }}
+                >
+                  {HERO.line1}
+                </motion.span>
+                <motion.span
+                  className="bright"
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.7, ease: EASE, delay: 0.24 }}
+                >
+                  {HERO.line2}
+                </motion.span>
+              </h1>
+
+              <motion.p
+                className="hero-sub"
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.65, ease: EASE, delay: 0.34 }}
+              >
+                {HERO.sub}
+              </motion.p>
+
+              <motion.div
+                className="hero-actions"
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.65, ease: EASE, delay: 0.42 }}
+              >
+                <SplitButton to="/contact" label={HERO.cta} />
+                <Link to="/reports#demo" className="hero-sec-link">
+                  See a sample report <ArrowRight />
+                </Link>
+              </motion.div>
+            </div>
+
+            <HeroIsometric />
           </div>
-          <Clocks />
+
+          <motion.div
+            className="hero-foot"
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, ease: EASE, delay: 0.52 }}
+          >
+            <span className="hero-foot-lbl">{HERO.stackLabel}</span>
+            <div className="hero-stacks">
+              {STACK_LOGOS.map((item) => (
+                <span key={item.name} className="hero-stack-item">
+                  {item.icon}
+                  {item.name}
+                </span>
+              ))}
+            </div>
+          </motion.div>
         </div>
       </section>
 
-      <section className="sec rule">
+      {/* ── Section 2: Connect → Refine → Report → Grow ── */}
+      <section className="cap-sec">
         <div className="wrap">
-          <div className="head">
-            <SplitText className="h2" text="How we *start.*" />
-            <Reveal><p className="lede">Small first step. Clear scope. No surprises.</p></Reveal>
-          </div>
-          <ol className="start">
-            {START.map((s, i) => (
-              <Reveal as="li" key={s.title} delay={i * 0.08}>
-                <Line delay={i * 0.1} />
-                <span className="num start-no">0{i + 1}</span>
-                <h3>{s.title}</h3>
-                <p>{s.text}</p>
-              </Reveal>
-            ))}
-          </ol>
+          <Reveal className="s-head">
+            <h2 className="s-title">
+              <span className="ink">From scattered data</span>
+              <span className="blue">to clear growth</span>
+            </h2>
+            <p className="s-sub">
+              Your numbers live in Shopify, Amazon, Meta, Google and a dozen exports. DataDams brings them together in four simple steps.
+            </p>
+          </Reveal>
+
+          <CapabilitiesGrid />
+
+          <Reveal className="cap-foot" delay={0.1}>
+            <Link to="/how-it-works" className="link">
+              See how it works <ArrowRight />
+            </Link>
+            <Link to="/reports#demo" className="link">
+              Try the sample report <ArrowRight />
+            </Link>
+          </Reveal>
         </div>
       </section>
 
+      {/* ── Section 3: What the reports show ── */}
+      <section className="bento-sec">
+        <div className="wrap">
+          <Reveal className="s-head">
+            <h2 className="s-title">
+              <span className="ink">A report for every platform,</span>
+              <span className="blue">one view of real profit</span>
+            </h2>
+            <p className="s-sub">
+              Platforms show you sales. DataDams shows you what is left after returns, fees, shipping, ads and product costs.
+            </p>
+            <Link to="/reports" className="link s-action">
+              Explore all reports <ArrowRight />
+            </Link>
+          </Reveal>
+
+          <DigestShowcase />
+        </div>
+      </section>
+
+      {/* ── Compact Closing CTA ── */}
       <Closing />
     </Page>
   )
