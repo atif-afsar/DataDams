@@ -65,6 +65,7 @@ function validate(body) {
     email: clean(body.email, 200),
     company: clean(body.company, 160),
     type: clean(body.type, 80),
+    industry: clean(body.industry, 60),
     message: clean(body.message, 4000),
     page: clean(body.page, 200),
   }
@@ -108,6 +109,7 @@ async function handleLead(req, res) {
   // 2) Email it to the business inbox
   const rows = [
     ['Name', lead.name], ['Email', lead.email], ['Company', lead.company || '—'],
+    ['Industry', lead.industry || '—'],
     ['Looking for', lead.type || '—'], ['Page', lead.page || '/'], ['Received', record.receivedAt],
   ]
   try {
@@ -115,7 +117,7 @@ async function handleLead(req, res) {
       from: `"DataDams Website" <${SMTP_USER || LEAD_TO}>`,
       to: LEAD_TO,
       replyTo: `"${lead.name.replace(/"/g, '')}" <${lead.email}>`,
-      subject: `New lead: ${lead.name}${lead.company ? ` (${lead.company})` : ''} · ${lead.type || 'Enquiry'}`,
+      subject: `New lead: ${lead.name}${lead.company ? ` (${lead.company})` : ''} · ${lead.industry ? `${lead.industry} · ` : ''}${lead.type || 'Enquiry'}`,
       text: `${rows.map(([k, v]) => `${k}: ${v}`).join('\n')}\n\nMessage:\n${lead.message}\n\nReply to this email to answer ${lead.name} directly.`,
       html: `<div style="font-family:Arial,sans-serif;font-size:14px;color:#0d121f">
         <h2 style="margin:0 0 12px;color:#2558ff">New website lead</h2>

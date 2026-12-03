@@ -1,6 +1,7 @@
 import { motion } from 'motion/react'
 import Page from '../components/Page.jsx'
 import Demo from '../components/Demo.jsx'
+import IndustryCards from '../components/IndustryCards.jsx'
 import { SplitText, Reveal, Stagger } from '../components/motion.jsx'
 import { item, EASE } from '../lib/anim.js'
 import { Tilt, ProductPreview, SplitButton, Closing } from '../components/Blocks.jsx'
@@ -17,7 +18,7 @@ export default function Reports() {
           <SplitText as="h1" className="h1" text="A clear report for *every platform you use.*" onMount delay={0.05} />
           <div className="phero-row">
             <motion.p className="lede" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, duration: 0.7, ease: EASE }}>
-              Every report is built from the same refined data, so Shopify, your marketplaces and your ad accounts finally agree on the numbers.
+              Every report is built from the same refined data, so Shopify, your marketplaces and your ad accounts finally agree on the numbers. Running SaaS or IT services? See your industry’s reports below.
             </motion.p>
             <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35, duration: 0.7, ease: EASE }}>
               <SplitButton to="/contact?type=Free%20data%20check" />
@@ -83,6 +84,19 @@ export default function Reports() {
               </Reveal>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="sec sm rule">
+        <div className="wrap">
+          <div className="head">
+            <h2 className="s-title">
+              <span className="ink">Not an online brand?</span>
+              <span className="blue">Reports for your industry</span>
+            </h2>
+            <p className="lede">The reports above are for e-commerce. SaaS companies and IT service firms get their own.</p>
+          </div>
+          <IndustryCards exclude="ecommerce" />
         </div>
       </section>
 

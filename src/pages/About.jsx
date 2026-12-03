@@ -15,9 +15,9 @@ export default function About() {
       <section className="phero">
         <div className="wrap">
           <motion.p className="label" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>About DataDams</motion.p>
-          <SplitText as="h1" className="h1" text="We help online brands *turn data into growth.*" onMount delay={0.05} />
+          <SplitText as="h1" className="h1" text="We help growing businesses *turn data into growth.*" onMount delay={0.05} />
           <motion.p className="lede" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, duration: 0.7, ease: EASE }}>
-            A dam gathers a scattered river and turns it into steady, useful power. DataDams does the same with the data spread across your store, marketplaces and ad accounts.
+            A dam gathers a scattered river and turns it into steady, useful power. DataDams does the same with the data spread across the tools your business runs on, whether you sell products online, run a SaaS company or deliver IT services.
           </motion.p>
         </div>
       </section>
@@ -34,12 +34,12 @@ export default function About() {
             <Reveal className="duo-card">
               <span className="num">THE PROBLEM</span>
               <h3 className="h2">Your numbers live in five places</h3>
-              <p>Shopify shows sales. Amazon shows payouts. Meta and Google show ad results. None of them agree, and none of them show what you actually keep after returns, fees, shipping and ads.</p>
+              <p>Your store, billing system, CRM, timesheets and ad accounts each show one piece of the picture. None of them agree, and none of them show what the business actually keeps.</p>
             </Reveal>
             <Reveal className="duo-card" delay={0.08}>
               <span className="num">OUR ANSWER</span>
               <h3 className="h2">One refined source of truth</h3>
-              <p>We bring every platform together, refine the data with one set of rules, and give you a clear report for each platform plus your real profit across all of them.</p>
+              <p>We bring every platform together, refine the data with one set of rules, and give you a clear report for each platform plus one view of the numbers that matter, explained in plain language by AI.</p>
               <Link to="/how-it-works" className="link">See how it works<ArrowRight /></Link>
             </Reveal>
           </div>

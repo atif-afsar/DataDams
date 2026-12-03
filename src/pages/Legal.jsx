@@ -16,7 +16,7 @@ const PAGES = {
   terms: {
     title: 'Terms of Use',
     body: [
-      ['This site', 'Overview of DataDams e-commerce data and reporting. Content may be updated periodically.'],
+      ['This site', 'Overview of DataDams data and reporting services for e-commerce, SaaS and IT services businesses. Content may be updated periodically.'],
       ['Sample figures', 'Dashboards and digest cards shown are conceptual previews with sample numbers, not live customer results.'],
       ['Ownership', 'All site content and branding belong to DataDams unless noted otherwise.'],
     ],

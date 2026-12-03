@@ -791,3 +791,17 @@ b.neg { color: var(--red); }
 .lg a { color: var(--accent); }
 .nf { min-height: 80vh; display: flex; align-items: center; padding-top: var(--header); }
 .nf .lede { margin: 18px 0 28px; }
+
+/* ══════════════ Industries ══════════════ */
+.ind-grid.n2 { grid-template-columns: repeat(2, 1fr); }
+.ind-grid > div { display: flex; }
+.ind-card { width: 100%; color: inherit; }
+.ind-card .link { margin-top: 4px; }
+.ind-card:hover .link { color: var(--accent); }
+.ind-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.ind-ask { align-items: flex-start; }
+.ind-ask b { display: block; font-weight: 600; color: var(--ink); }
+.ind-ask p { margin-top: 4px; color: var(--muted); font-size: 13.5px; }
+.hero-stack-item.more { color: #fff; opacity: 1; padding: 5px 12px; border: 1px dashed rgba(255, 255, 255, .55); border-radius: 999px; font-size: 14.5px; transition: background .25s, border-color .25s; }
+.hero-stack-item.more:hover { background: rgba(255, 255, 255, .12); border-color: #fff; }
+@media (max-width: 620px) { .ind-grid.n2 { grid-template-columns: 1fr; } }

@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { ArrowUp, ArrowUpRight } from 'lucide-react'
 import Logo from './Logo.jsx'
-import { CONTACT_EMAIL, REPORTS } from '../data/content.js'
+import { CONTACT_EMAIL, INDUSTRIES } from '../data/content.js'
 import { scrollToTarget } from '../lib/lenis.js'
 
 const YEAR = new Date().getFullYear()
@@ -14,7 +14,7 @@ export default function Footer() {
           <div>
             <Logo />
             <p className="small" style={{ marginTop: 10, maxWidth: 320 }}>
-              DataDams connects your store, marketplaces and ad accounts, refines the data, and delivers a clear report for every platform.
+              DataDams connects the tools your business runs on, refines the data, and delivers a clear report for every platform, with AI summaries.
             </p>
             <a className="ftr-mail" href={`mailto:${CONTACT_EMAIL}`}>
               {CONTACT_EMAIL}
@@ -24,6 +24,7 @@ export default function Footer() {
           <div className="ftr-cols">
             <div>
               <h4>Company</h4>
+              <Link to="/industries">Industries</Link>
               <Link to="/how-it-works">How It Works</Link>
               <Link to="/reports">Reports</Link>
               <Link to="/platforms">Platforms</Link>
@@ -31,10 +32,11 @@ export default function Footer() {
               <Link to="/contact">Contact</Link>
             </div>
             <div>
-              <h4>Reports</h4>
-              {REPORTS.slice(0, 4).map((r) => (
-                <Link key={r.title} to="/reports">{r.title}</Link>
+              <h4>Industries</h4>
+              {INDUSTRIES.map((i) => (
+                <Link key={i.slug} to={`/industries/${i.slug}`}>{i.name}</Link>
               ))}
+              <Link to="/reports">Sample report</Link>
             </div>
             <div>
               <h4>Legal</h4>

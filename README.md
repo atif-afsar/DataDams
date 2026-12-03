@@ -29,13 +29,18 @@ SEO titles/descriptions per page: `src/seo.js`. Live domain is passed at build t
 - 3D-tilt product preview, sideways-scrolling journey on /product, auto-hiding header
 
 ## Message (keep every page on it)
-DataDams connects the platforms an online brand sells and advertises on, refines
-the raw data, and delivers a clear report for each platform plus one combined
-view of real profit. Tagline: **Turn data into growth.**
+DataDams connects the tools a business runs on, refines the raw data, and delivers
+a clear report for each platform plus one combined view, with plain-language AI
+summaries. Tagline: **Turn data into growth.**
+
+Industries: E-commerce (flagship, Live), SaaS and IT Services (Early access).
+Each is one object in `INDUSTRIES` in `src/data/content.js`. Adding an object
+creates its `/industries/<slug>` page, SEO entry, sitemap URL, footer link,
+Platforms-page section and contact-form option automatically.
 Flow used in copy and diagrams: Connect → Refine → Report → Grow.
 
 ## Pages
-`/` · `/how-it-works` · `/reports` (sample demo at `#demo`) · `/platforms` (connectors + data safety) · `/about` · `/contact` (`?type=<enquiry type>` preselects) · `/privacy` `/terms` `/cookies` (drafts)
+`/` · `/industries` · `/industries/ecommerce|saas|it-services` · `/how-it-works` · `/reports` (sample demo at `#demo`) · `/platforms` (connectors + data safety) · `/about` · `/contact` (`?type=<enquiry type>` preselects) · `/privacy` `/terms` `/cookies` (drafts)
 Old URLs `/services`, `/solutions`, `/product` redirect to the new pages.
 
 ## Edit

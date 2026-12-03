@@ -1,10 +1,11 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'motion/react'
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, Plus } from 'lucide-react'
 import Page from '../components/Page.jsx'
 import HeroIsometric from '../components/HeroIsometric.jsx'
 import CapabilitiesGrid from '../components/CapabilitiesGrid.jsx'
 import DigestShowcase from '../components/DigestShowcase.jsx'
+import IndustryCards from '../components/IndustryCards.jsx'
 import { SplitButton, Closing } from '../components/Blocks.jsx'
 import { Reveal } from '../components/motion.jsx'
 import { HERO } from '../data/content.js'
@@ -142,6 +143,10 @@ export default function Home() {
                   {item.name}
                 </span>
               ))}
+              <Link to="/industries" className="hero-stack-item more">
+                <Plus />
+                {HERO.moreLabel}
+              </Link>
             </div>
           </motion.div>
         </div>
@@ -156,7 +161,7 @@ export default function Home() {
               <span className="blue">to clear growth</span>
             </h2>
             <p className="s-sub">
-              Your numbers live in Shopify, Amazon, Meta, Google and a dozen exports. DataDams brings them together in four simple steps.
+              Your numbers live in a dozen tools and exports: Shopify and Amazon, Stripe and HubSpot, Jira and Tally. DataDams brings them together in four simple steps.
             </p>
           </Reveal>
 
@@ -182,7 +187,7 @@ export default function Home() {
               <span className="blue">one view of real profit</span>
             </h2>
             <p className="s-sub">
-              Platforms show you sales. DataDams shows you what is left after returns, fees, shipping, ads and product costs.
+              Here is what it looks like for an online brand. Platforms show you sales. DataDams shows you what is left after returns, fees, shipping, ads and product costs.
             </p>
             <Link to="/reports" className="link s-action">
               Explore all reports <ArrowRight />
@@ -190,6 +195,26 @@ export default function Home() {
           </Reveal>
 
           <DigestShowcase />
+        </div>
+      </section>
+
+      {/* ── Section 4: Industries we serve ── */}
+      <section className="bento-sec">
+        <div className="wrap">
+          <Reveal className="s-head">
+            <h2 className="s-title">
+              <span className="ink">Not just e-commerce.</span>
+              <span className="blue">Built for your industry.</span>
+            </h2>
+            <p className="s-sub">
+              The same method works wherever numbers are spread across tools. Each industry gets its own metrics, reports and AI summaries.
+            </p>
+            <Link to="/industries" className="link s-action">
+              See all industries <ArrowRight />
+            </Link>
+          </Reveal>
+
+          <IndustryCards />
         </div>
       </section>
 

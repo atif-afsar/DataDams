@@ -105,7 +105,7 @@ export function ProductPreview() {
 export function Closing({
   titleLead = 'Ready to see your',
   titleAccent = 'real numbers?',
-  text = 'Tell us which platforms you sell and advertise on. We will check your data for free and show you what your reports will look like.',
+  text = 'Tell us which tools your business runs on. We will check your data for free and show you what your reports will look like.',
   cta = 'Get Your Free Data Check',
   to = '/contact',
 }) {

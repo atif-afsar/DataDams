@@ -7,10 +7,13 @@ import Home from './pages/Home.jsx'
 import HowItWorks from './pages/HowItWorks.jsx'
 import Reports from './pages/Reports.jsx'
 import Platforms from './pages/Platforms.jsx'
+import Industries from './pages/Industries.jsx'
+import Industry from './pages/Industry.jsx'
 import About from './pages/About.jsx'
 import Contact from './pages/Contact.jsx'
 import Legal from './pages/Legal.jsx'
 import NotFound from './pages/NotFound.jsx'
+import { INDUSTRIES } from './data/content.js'
 
 export default function App() {
   const location = useLocation()
@@ -26,6 +29,12 @@ export default function App() {
           <Route path="/how-it-works" element={<HowItWorks />} />
           <Route path="/reports" element={<Reports />} />
           <Route path="/platforms" element={<Platforms />} />
+          <Route path="/industries" element={<Industries />} />
+          {INDUSTRIES.map((i) => (
+            <Route key={i.slug} path={`/industries/${i.slug}`} element={<Industry slug={i.slug} />} />
+          ))}
+          <Route path="/saas" element={<Navigate to="/industries/saas" replace />} />
+          <Route path="/it-services" element={<Navigate to="/industries/it-services" replace />} />
           {/* Old URLs from the previous site structure */}
           <Route path="/services" element={<Navigate to="/how-it-works" replace />} />
           <Route path="/solutions" element={<Navigate to="/reports" replace />} />
