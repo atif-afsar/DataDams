@@ -103,10 +103,10 @@ export function ProductPreview() {
 
 /* ── Compact Dark-Blue Closing Banner ── */
 export function Closing({
-  titleLead = 'Ready to see your',
-  titleAccent = 'real numbers?',
-  text = 'Tell us which tools your business runs on. We will check your data for free and show you what your reports will look like.',
-  cta = 'Get Your Free Data Check',
+  titleLead = 'Ready to turn your data',
+  titleAccent = 'into growth?',
+  text = 'Tell us what you want to measure, build or automate. We reply within one working day, and the first consultation is free.',
+  cta = 'Get a Free Consultation',
   to = '/contact',
 }) {
   return (

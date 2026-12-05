@@ -8,7 +8,7 @@ partner deck and HTML drafts in the parent folder.
     npm run dev       # http://localhost:5173
     npm run build     # build + prerender every page to HTML (SEO) + sitemap.xml/robots.txt → dist/
 
-Lead form API (emails leads to datadams032@gmail.com): `cd server && npm install && npm start`
+Lead form API (emails leads to info@datadams.in): `cd server && npm install && npm start`
 (port 8787; Vite proxies `/api` to it in dev). Without SMTP settings it runs in dry-run mode.
 
 Deploying to the Hostinger VPS: see `deploy/DEPLOY.md`.
@@ -29,19 +29,20 @@ SEO titles/descriptions per page: `src/seo.js`. Live domain is passed at build t
 - 3D-tilt product preview, sideways-scrolling journey on /product, auto-hiding header
 
 ## Message (keep every page on it)
-DataDams connects the tools a business runs on, refines the raw data, and delivers
-a clear report for each platform plus one combined view, with plain-language AI
-summaries. Tagline: **Turn data into growth.**
+DataDams is a technology company that helps businesses grow with data, software and AI.
+Four services: Data & GenAI Reports · Custom Software Development · AI Automation · IT Services.
+Industries we know best: E-commerce · SaaS · IT services firms (no industry is singled out).
+Tagline: **Turn data into growth.** Official email: info@datadams.in.
 
-Industries: E-commerce (flagship, Live), SaaS and IT Services (Early access).
-Each is one object in `INDUSTRIES` in `src/data/content.js`. Adding an object
-creates its `/industries/<slug>` page, SEO entry, sitemap URL, footer link,
-Platforms-page section and contact-form option automatically.
-Flow used in copy and diagrams: Connect → Refine → Report → Grow.
+- Services, delivery process, engagement models, FAQ: `src/data/company.js`
+- Industries, hero, nav, reporting-product copy: `src/data/content.js`
+- Legal pages (+ company legal name / address / GSTIN slots): `src/data/legal.js`
+- First-load loader: inline in `index.html` (`#boot`), removed by `src/main.jsx`
 
 ## Pages
-`/` · `/industries` · `/industries/ecommerce|saas|it-services` · `/how-it-works` · `/reports` (sample demo at `#demo`) · `/platforms` (connectors + data safety) · `/about` · `/contact` (`?type=<enquiry type>` preselects) · `/privacy` `/terms` `/cookies` (drafts)
-Old URLs `/services`, `/solutions`, `/product` redirect to the new pages.
+`/` · `/services` + `/services/<slug>` (4) · `/industries` + `/industries/<slug>` (3) · `/how-it-works` (How We Work) ·
+`/reports` (sample, demo at `#demo`) · `/platforms` (Integrations) · `/about` · `/faq` · `/careers` · `/contact`
+(`?type=<service>` and `?industry=<name>` preselect) · legal: `/privacy` `/terms` `/refund-policy` `/cookies` `/disclaimer`
 
 ## Edit
 - All copy: `src/data/content.js`

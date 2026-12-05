@@ -6,6 +6,7 @@
 // Set the live domain in .env.production:  VITE_SITE_URL=https://yourdomain.com
 // ─────────────────────────────────────────────────────────────
 import { CONTACT_EMAIL, TAGLINE, INDUSTRIES } from './data/content.js'
+import { SERVICES, COMPANY_LINE } from './data/company.js'
 
 export const SITE_URL = (import.meta.env?.VITE_SITE_URL || 'https://datadams.in').replace(/\/$/, '')
 export const SITE_NAME = 'DataDams'
@@ -16,48 +17,70 @@ const clip = (t, n = 160) => (t.length <= n ? t : `${t.slice(0, t.lastIndexOf(' 
 
 export const PAGES = {
   '/': {
-    title: 'DataDams — Turn Data Into Growth | Data & AI Reports for E-Commerce, SaaS & IT Services',
-    description: 'DataDams connects the tools your business runs on, from Shopify and Amazon to Stripe, HubSpot, Jira and Tally, refines the data, and delivers clear reports with AI summaries.',
+    title: 'DataDams — Data & GenAI Reports, Custom Software, AI Automation & IT Services',
+    description: 'DataDams helps businesses grow with data, software and AI: clear reports with AI summaries, custom software development, AI automation and IT services.',
     priority: '1.0',
   },
-  '/how-it-works': {
-    title: 'How It Works — Connect, Refine, Report, Grow | DataDams',
-    description: 'Connect your store, billing, CRM, project tools and ad accounts. DataDams removes duplicates, matches records and subtracts every cost, then delivers clear reports.',
-    priority: '0.8',
-  },
-  '/reports': {
-    title: 'E-Commerce Reports for Shopify, Amazon & Ads | DataDams',
-    description: 'Combined profit, store, marketplace, ad spend, returns and product profit reports. One refined set of numbers across every platform you sell on.',
+  '/services': {
+    title: 'Services — Data Reports, Custom Software, AI Automation & IT | DataDams',
+    description: 'Four services that work alone or together: Data & GenAI Reports, Custom Software Development, AI Automation and IT Services. Free first consultation.',
     priority: '0.9',
   },
-  '/platforms': {
-    title: 'Shopify, Amazon, Meta & Google Ads Data Integrations | DataDams',
-    description: 'DataDams works with Shopify, Meta Ads, Google Ads, Amazon, Flipkart, Myntra, payments and shipping, using secure read-only access.',
-    priority: '0.8',
-  },
-  '/about': {
-    title: 'About DataDams — Data & AI Reporting Company',
-    description: 'DataDams helps online brands, SaaS companies and IT service firms turn scattered platform data into clear reports they can grow with. Accurate, plain-language, private by default.',
-    priority: '0.6',
-  },
-  '/contact': {
-    title: 'Contact DataDams — Get Your Free Data Check',
-    description: 'Tell us which tools your business runs on. We reply within one working day and start with a free data check.',
+  ...Object.fromEntries(SERVICES.map((sv) => [`/services/${sv.slug}`, {
+    title: `${sv.name} Services | DataDams`,
+    description: clip(`${sv.short} ${sv.forWho}`),
     priority: '0.9',
-  },
+  }])),
   '/industries': {
-    title: 'Industries — E-Commerce, SaaS & IT Services Reporting | DataDams',
-    description: 'One method, built for your industry: profit reports for online brands, MRR and churn for SaaS, project margin and utilisation for IT services.',
-    priority: '0.9',
+    title: 'Industries — E-Commerce, SaaS & IT Services | DataDams',
+    description: 'Data, software and AI built for how your industry works: online brands, SaaS companies and IT service firms.',
+    priority: '0.8',
   },
   ...Object.fromEntries(INDUSTRIES.map((i) => [`/industries/${i.slug}`, {
     title: `${i.name} Data & AI Reports | DataDams`,
     description: clip(i.lede),
     priority: '0.8',
   }])),
-  '/privacy': { title: 'Privacy Policy | DataDams', description: 'How DataDams handles the details you share with us.', priority: '0.2' },
-  '/terms': { title: 'Terms of Use | DataDams', description: 'Terms for using the DataDams website.', priority: '0.2' },
+  '/how-it-works': {
+    title: 'How We Work — Clear Steps, No Surprises | DataDams',
+    description: 'Understand, Plan, Build, Launch, Support: how DataDams delivers software, automation and IT projects, and how our Data & GenAI Reports work.',
+    priority: '0.7',
+  },
+  '/reports': {
+    title: 'Sample E-Commerce Reports for Shopify, Amazon & Ads | DataDams',
+    description: 'Combined profit, store, marketplace, ad spend, returns and product profit reports. Try the interactive sample report.',
+    priority: '0.7',
+  },
+  '/platforms': {
+    title: 'Integrations — Shopify, Amazon, Stripe, HubSpot, Jira & More | DataDams',
+    description: 'The tools DataDams connects to for e-commerce, SaaS and IT services businesses, using secure read-only access.',
+    priority: '0.6',
+  },
+  '/about': {
+    title: 'About DataDams — Data, Software & AI Company',
+    description: 'DataDams is a technology company helping online brands, SaaS companies and IT service firms grow with data, software and AI.',
+    priority: '0.7',
+  },
+  '/faq': {
+    title: 'FAQ — Services, Pricing & Data Safety | DataDams',
+    description: 'Answers about DataDams services, GenAI reports, pricing, timelines, code ownership, support and how we keep your data safe.',
+    priority: '0.6',
+  },
+  '/careers': {
+    title: 'Careers at DataDams — Data, Software & AI Jobs',
+    description: 'Join DataDams as a developer, data engineer, AI engineer or designer. Send your CV to our team.',
+    priority: '0.4',
+  },
+  '/contact': {
+    title: 'Contact DataDams — Get a Free Consultation',
+    description: 'Tell us what you want to measure, build or automate. We reply within one working day. Email info@datadams.in.',
+    priority: '0.9',
+  },
+  '/privacy': { title: 'Privacy Policy | DataDams', description: 'How DataDams collects, uses and protects personal and client data, in line with India’s DPDP Act.', priority: '0.3' },
+  '/terms': { title: 'Terms & Conditions | DataDams', description: 'Terms for using the DataDams website and services: scope, payment, IP ownership, confidentiality and liability.', priority: '0.3' },
+  '/refund-policy': { title: 'Refund & Cancellation Policy | DataDams', description: 'How cancellations and refunds work for DataDams projects, subscriptions and dedicated teams.', priority: '0.3' },
   '/cookies': { title: 'Cookie Policy | DataDams', description: 'How the DataDams website uses cookies.', priority: '0.2' },
+  '/disclaimer': { title: 'Disclaimer | DataDams', description: 'Important information about sample data, third-party trademarks and the content of the DataDams website.', priority: '0.2' },
 }
 
 export const NOT_FOUND = { title: 'Page not found | DataDams', description: 'This page does not exist. Go back to DataDams home.' }
@@ -78,7 +101,7 @@ export function structuredData() {
       logo: `${SITE_URL}/brand/icon-512.png`,
       email: CONTACT_EMAIL,
       slogan: TAGLINE,
-      description: PAGES['/'].description,
+      description: COMPANY_LINE,
       contactPoint: { '@type': 'ContactPoint', email: CONTACT_EMAIL, contactType: 'sales', availableLanguage: ['English', 'Hindi'] },
     },
     {
@@ -88,21 +111,16 @@ export function structuredData() {
       alternateName: ['Data Dams', 'DataDams Reports'],
       url: `${SITE_URL}/`,
     },
-    {
+    ...SERVICES.map((sv) => ({
       '@context': 'https://schema.org',
       '@type': 'Service',
-      serviceType: 'Business data reporting',
+      name: sv.name,
+      serviceType: sv.name,
+      url: `${SITE_URL}/services/${sv.slug}`,
+      description: sv.short,
       provider: { '@type': 'Organization', name: SITE_NAME, url: `${SITE_URL}/` },
       areaServed: 'IN',
-      description: 'Connects the platforms a business runs on, refines the data, and delivers platform-wise and combined reports with AI summaries.',
-      hasOfferCatalog: {
-        '@type': 'OfferCatalog',
-        name: 'Industries',
-        itemListElement: INDUSTRIES.map((i) => ({
-          '@type': 'Offer',
-          itemOffered: { '@type': 'Service', name: `${i.name} data & AI reports`, url: `${SITE_URL}/industries/${i.slug}`, description: i.short },
-        })),
-      },
-    },
+      audience: { '@type': 'BusinessAudience', name: INDUSTRIES.map((i) => i.name).join(', ') },
+    })),
   ]
 }

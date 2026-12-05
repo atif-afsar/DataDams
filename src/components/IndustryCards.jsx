@@ -4,6 +4,7 @@ import { ArrowRight } from 'lucide-react'
 import { Stagger } from './motion.jsx'
 import { item } from '../lib/anim.js'
 import { INDUSTRIES } from '../data/content.js'
+import Picture from './Picture.jsx'
 
 /* One card per industry, linking to /industries/<slug>.
    Pass `exclude` to hide the current industry (used for "other industries"). */
@@ -15,9 +16,9 @@ export default function IndustryCards({ exclude }) {
         <motion.div key={ind.slug} variants={item}>
           <Link to={`/industries/${ind.slug}`} className="svc-card ind-card">
             <div>
+              <Picture name={`industry-${ind.slug}`} alt="" className="card-thumb" />
               <div className="ind-top">
                 <span className="num">0{n + 1}</span>
-                <span className={`tag ${ind.stage === 'Live' ? 'live' : 'blue'}`}>{ind.stage}</span>
               </div>
               <h2>{ind.name}</h2>
               <p>{ind.short}</p>

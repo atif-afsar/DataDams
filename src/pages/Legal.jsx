@@ -1,39 +1,19 @@
+import { Link } from 'react-router-dom'
 import Page from '../components/Page.jsx'
 import { SplitText } from '../components/motion.jsx'
 import { CONTACT_EMAIL } from '../data/content.js'
+import { LEGAL, LEGAL_LINKS, LEGAL_UPDATED, COMPANY_DETAILS } from '../data/legal.js'
 import usePageMeta from '../hooks/usePageMeta.js'
 
-const PAGES = {
-  privacy: {
-    title: 'Privacy Policy',
-    body: [
-      ['What we collect', 'Details submitted via our forms (name, work email, company, message) and, with consent, essential analytics.'],
-      ['Why', 'To respond to enquiries and improve this website. We never sell personal data.'],
-      ['Retention', 'Only as long as needed to serve your request. Contact us anytime to review or delete your data.'],
-      ['Your rights', 'Depending on region, laws such as India’s DPDP Act, GDPR, or UK GDPR may apply.'],
-    ],
-  },
-  terms: {
-    title: 'Terms of Use',
-    body: [
-      ['This site', 'Overview of DataDams data and reporting services for e-commerce, SaaS and IT services businesses. Content may be updated periodically.'],
-      ['Sample figures', 'Dashboards and digest cards shown are conceptual previews with sample numbers, not live customer results.'],
-      ['Ownership', 'All site content and branding belong to DataDams unless noted otherwise.'],
-    ],
-  },
-  cookies: {
-    title: 'Cookie Policy',
-    body: [
-      ['Essential', 'Required for core navigation and performance. They do not track you across third-party sites.'],
-      ['Analytics', 'Enabled only with consent to understand aggregate page traffic.'],
-      ['Control', 'Adjust your preferences anytime in your browser settings.'],
-    ],
-  },
-}
-
 export default function Legal({ kind }) {
-  const p = PAGES[kind]
+  const p = LEGAL[kind]
   usePageMeta()
+  const details = [
+    COMPANY_DETAILS.legalName && ['Company', COMPANY_DETAILS.legalName],
+    COMPANY_DETAILS.address && ['Address', COMPANY_DETAILS.address],
+    COMPANY_DETAILS.gstin && ['GSTIN', COMPANY_DETAILS.gstin],
+  ].filter(Boolean)
+
   return (
     <Page>
       <section className="phero">
@@ -44,9 +24,24 @@ export default function Legal({ kind }) {
       </section>
       <section className="legal-body">
         <div className="wrap">
-          <p className="draft">Draft placeholder. To be reviewed by legal counsel before production lead collection.</p>
-          {p.body.map(([h, t]) => <div key={h} className="lg"><h2>{h}</h2><p>{t}</p></div>)}
-          <div className="lg"><h2>Contact</h2><p>Email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p></div>
+          <p className="lg-meta">Last updated: {LEGAL_UPDATED}</p>
+          <p className="lg-intro">{p.intro}</p>
+          {p.sections.map(([h, paras]) => (
+            <div key={h} className="lg">
+              <h2>{h}</h2>
+              {paras.map((t) => <p key={t}>{t}</p>)}
+            </div>
+          ))}
+          <div className="lg">
+            <h2>Contact us</h2>
+            <p>DataDams · Email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
+            {details.map(([k, v]) => <p key={k}>{k}: {v}</p>)}
+          </div>
+          <nav className="lg-nav" aria-label="Legal pages">
+            {LEGAL_LINKS.map((l) => (
+              <Link key={l.to} to={l.to} className={l.kind === kind ? 'on' : ''} aria-current={l.kind === kind ? 'page' : undefined}>{l.label}</Link>
+            ))}
+          </nav>
         </div>
       </section>
     </Page>

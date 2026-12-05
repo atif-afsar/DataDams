@@ -222,7 +222,6 @@ export default function HeroIsometric() {
           </div>
 
           <div className="hflow-rep-foot">
-            <span className="hpill-dot" />
             <span>Hover a platform to see its report</span>
           </div>
         </motion.div>

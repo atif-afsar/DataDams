@@ -9,11 +9,16 @@ import Reports from './pages/Reports.jsx'
 import Platforms from './pages/Platforms.jsx'
 import Industries from './pages/Industries.jsx'
 import Industry from './pages/Industry.jsx'
+import Services from './pages/Services.jsx'
+import Service from './pages/Service.jsx'
+import Faq from './pages/Faq.jsx'
+import Careers from './pages/Careers.jsx'
 import About from './pages/About.jsx'
 import Contact from './pages/Contact.jsx'
 import Legal from './pages/Legal.jsx'
 import NotFound from './pages/NotFound.jsx'
 import { INDUSTRIES } from './data/content.js'
+import { SERVICES } from './data/company.js'
 
 export default function App() {
   const location = useLocation()
@@ -36,7 +41,14 @@ export default function App() {
           <Route path="/saas" element={<Navigate to="/industries/saas" replace />} />
           <Route path="/it-services" element={<Navigate to="/industries/it-services" replace />} />
           {/* Old URLs from the previous site structure */}
-          <Route path="/services" element={<Navigate to="/how-it-works" replace />} />
+          <Route path="/services" element={<Services />} />
+          {SERVICES.map((s) => (
+            <Route key={s.slug} path={`/services/${s.slug}`} element={<Service slug={s.slug} />} />
+          ))}
+          <Route path="/faq" element={<Faq />} />
+          <Route path="/careers" element={<Careers />} />
+          <Route path="/refund-policy" element={<Legal kind="refund" />} />
+          <Route path="/disclaimer" element={<Legal kind="disclaimer" />} />
           <Route path="/solutions" element={<Navigate to="/reports" replace />} />
           <Route path="/product" element={<Navigate to="/platforms" replace />} />
           <Route path="/about" element={<About />} />

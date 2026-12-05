@@ -5,12 +5,13 @@ import { SplitText, Stagger, Marquee } from '../components/motion.jsx'
 import { item, EASE } from '../lib/anim.js'
 import { SplitButton, Closing } from '../components/Blocks.jsx'
 import { STEPS, REFINE_RULES, PLATFORM_MARQUEE } from '../data/content.js'
+import { PROCESS, ENGAGEMENT } from '../data/company.js'
 import usePageMeta from '../hooks/usePageMeta.js'
 
 const START = [
-  { title: 'Free data check', text: 'Tell us which platforms you use. We look at your data and show you what your reports can answer.' },
-  { title: 'Setup', text: 'We connect your platforms, refine your past data and build your first reports with you.' },
-  { title: 'Ongoing reports', text: 'Your reports refresh on a set schedule, and we add platforms as your business grows.' },
+  { title: 'Free data check', text: 'Tell us which tools you use. We look at your data and show you what your reports can answer.' },
+  { title: 'Setup', text: 'We connect your tools, refine your past data and build your first reports with you.' },
+  { title: 'Ongoing reports', text: 'Your reports and AI summaries refresh on a set schedule, and we add tools as your business grows.' },
 ]
 
 export default function HowItWorks() {
@@ -19,14 +20,14 @@ export default function HowItWorks() {
     <Page>
       <section className="phero">
         <div className="wrap">
-          <motion.p className="label" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>How It Works</motion.p>
-          <SplitText as="h1" className="h1" text="Four steps from scattered data *to growth.*" onMount delay={0.05} />
+          <motion.p className="label" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>How We Work</motion.p>
+          <SplitText as="h1" className="h1" text="Clear steps, *no surprises.*" onMount delay={0.05} />
           <div className="phero-row">
             <motion.p className="lede" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, duration: 0.7, ease: EASE }}>
-              You connect your platforms. We refine the data. You get reports you can trust and act on.
+              Whether we are building your reports, your software or your automations, you always know what we are doing, what it costs and what comes next.
             </motion.p>
             <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35, duration: 0.7, ease: EASE }}>
-              <SplitButton to="/contact?type=Free%20data%20check" />
+              <SplitButton to="/contact" label="Get a Free Consultation" />
             </motion.div>
           </div>
         </div>
@@ -34,6 +35,56 @@ export default function HowItWorks() {
 
       <section className="sec sm">
         <div className="wrap">
+          <div className="head">
+            <h2 className="s-title">
+              <span className="ink">Every project,</span>
+              <span className="blue">five steps</span>
+            </h2>
+            <p className="lede">For custom software, AI automation and IT services, this is how we take an idea to a working result.</p>
+          </div>
+          <Stagger className="svc-grid-cards steps five" gap={0.06}>
+            {PROCESS.map((p) => (
+              <motion.article key={p.code} className="svc-card" variants={item}>
+                <div>
+                  <span className="num">STEP {p.code}</span>
+                  <h2>{p.title}</h2>
+                  <p>{p.text}</p>
+                </div>
+              </motion.article>
+            ))}
+          </Stagger>
+        </div>
+      </section>
+
+      <section className="sec sm rule">
+        <div className="wrap">
+          <div className="head">
+            <h2 className="s-title">
+              <span className="ink">Ways to</span>
+              <span className="blue">work with us</span>
+            </h2>
+          </div>
+          <Stagger className="models models-top">
+            {ENGAGEMENT.map((m, i) => (
+              <motion.div key={m.title} className="model" variants={item}>
+                <span className="num start-no">0{i + 1}</span>
+                <h3 className="h3">{m.title}</h3>
+                <p>{m.text}</p>
+              </motion.div>
+            ))}
+          </Stagger>
+        </div>
+      </section>
+
+      <section className="sec sm rule">
+        <div className="wrap">
+          <div className="head">
+            <h2 className="s-title">
+              <span className="ink">How Data & GenAI Reports work:</span>
+              <span className="blue">Connect, Refine, Report, Grow</span>
+            </h2>
+            <p className="lede">Our reporting service follows four steps of its own, from scattered data to clear numbers you can act on.</p>
+          </div>
           <CapabilitiesGrid />
         </div>
       </section>
@@ -42,7 +93,7 @@ export default function HowItWorks() {
         <div className="wrap">
           <div className="head">
             <h2 className="s-title">
-              <span className="ink">Who does</span>
+              <span className="ink">Reports: who does</span>
               <span className="blue">what</span>
             </h2>
             <p className="lede">Your part takes minutes. The heavy lifting is ours.</p>
@@ -90,8 +141,8 @@ export default function HowItWorks() {
         <div className="wrap">
           <div className="head">
             <h2 className="s-title">
-              <span className="ink">How to</span>
-              <span className="blue">get started</span>
+              <span className="ink">Getting started</span>
+              <span className="blue">with reports</span>
             </h2>
           </div>
           <Stagger className="models models-top">

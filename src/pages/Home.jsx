@@ -1,14 +1,19 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'motion/react'
-import { ArrowRight, Plus } from 'lucide-react'
+import { ArrowRight, Plus, BarChart3, CodeXml, Bot, Server } from 'lucide-react'
 import Page from '../components/Page.jsx'
 import HeroIsometric from '../components/HeroIsometric.jsx'
 import CapabilitiesGrid from '../components/CapabilitiesGrid.jsx'
 import DigestShowcase from '../components/DigestShowcase.jsx'
 import IndustryCards from '../components/IndustryCards.jsx'
+import ServiceCards from '../components/ServiceCards.jsx'
+import FaqList from '../components/FaqList.jsx'
+import Picture from '../components/Picture.jsx'
 import { SplitButton, Closing } from '../components/Blocks.jsx'
-import { Reveal } from '../components/motion.jsx'
+import { Reveal, Stagger } from '../components/motion.jsx'
+import { item } from '../lib/anim.js'
 import { HERO } from '../data/content.js'
+import { WHY, PROCESS } from '../data/company.js'
 import usePageMeta from '../hooks/usePageMeta.js'
 
 const EASE = [0.22, 1, 0.36, 1]
@@ -80,9 +85,7 @@ export default function Home() {
                 transition={{ duration: 0.55, ease: EASE, delay: 0.05 }}
               >
                 <span className="hpill">{HERO.badges[0]}</span>
-                <span className="hpill">
-                  <i className="hpill-dot" /> {HERO.badges[1]}
-                </span>
+                <span className="hpill">{HERO.badges[1]}</span>
               </motion.div>
 
               <h1 className="hero-h1">
@@ -120,8 +123,8 @@ export default function Home() {
                 transition={{ duration: 0.65, ease: EASE, delay: 0.42 }}
               >
                 <SplitButton to="/contact" label={HERO.cta} />
-                <Link to="/reports#demo" className="hero-sec-link">
-                  See a sample report <ArrowRight />
+                <Link to="/services" className="hero-sec-link">
+                  {HERO.secondary} <ArrowRight />
                 </Link>
               </motion.div>
             </div>
@@ -152,16 +155,57 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── Section 2: Connect → Refine → Report → Grow ── */}
+      {/* ── Section 2: What is DataDams, in plain words ── */}
+      <section className="cap-sec">
+        <div className="wrap intro-box">
+          <Reveal>
+            <p className="label" style={{ color: 'var(--accent)' }}>What is DataDams?</p>
+            <p className="big" style={{ marginTop: 14 }}>
+              Most businesses run on a dozen tools that don’t talk to each other. Numbers don’t match, work gets done by hand, and decisions get made on guesswork. <em>We fix that.</em>
+            </p>
+            <Picture name="home-intro" alt="Scattered business data flowing into one clear, organised system" className="pic-intro" ratio="4 / 3" />
+          </Reveal>
+          <Reveal delay={0.08}>
+            <p className="s-sub" style={{ marginTop: 0, marginBottom: 18 }}>DataDams is a technology company. We help businesses grow with data, software and AI, in four ways:</p>
+            <ul className="intro-pts">
+              <li><BarChart3 /><span><b>Data & GenAI Reports.</b> We connect your tools and give you clear reports, with AI that explains what changed and why.</span></li>
+              <li><CodeXml /><span><b>Custom Software Development.</b> We build web apps, mobile apps, SaaS products and internal tools around how you work.</span></li>
+              <li><Bot /><span><b>AI Automation.</b> We automate repetitive work with AI chatbots, document processing and connected workflows.</span></li>
+              <li><Server /><span><b>IT Services.</b> We set up and look after your cloud, hosting and data, and provide developers when you need them.</span></li>
+            </ul>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ── Section 3: Services ── */}
+      <section className="bento-sec">
+        <div className="wrap">
+          <Reveal className="s-head">
+            <h2 className="s-title">
+              <span className="ink">Our services</span>
+              <span className="blue">use one, or combine them</span>
+            </h2>
+            <p className="s-sub">
+              Each service works on its own. Together they give you one partner for your numbers, your software and your automation.
+            </p>
+            <Link to="/services" className="link s-action">
+              All services <ArrowRight />
+            </Link>
+          </Reveal>
+          <ServiceCards />
+        </div>
+      </section>
+
+      {/* ── Section 4: Flagship product — Connect → Refine → Report → Grow ── */}
       <section className="cap-sec">
         <div className="wrap">
           <Reveal className="s-head">
             <h2 className="s-title">
-              <span className="ink">From scattered data</span>
-              <span className="blue">to clear growth</span>
+              <span className="ink">Data & GenAI Reports:</span>
+              <span className="blue">from scattered data to growth</span>
             </h2>
             <p className="s-sub">
-              Your numbers live in a dozen tools and exports: Shopify and Amazon, Stripe and HubSpot, Jira and Tally. DataDams brings them together in four simple steps.
+              Your numbers live in many tools: Shopify and Amazon, Stripe and HubSpot, Jira and Tally. We bring them together in four simple steps.
             </p>
           </Reveal>
 
@@ -178,7 +222,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── Section 3: What the reports show ── */}
+      {/* ── Section 5: What the reports show ── */}
       <section className="bento-sec">
         <div className="wrap">
           <Reveal className="s-head">
@@ -198,16 +242,16 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── Section 4: Industries we serve ── */}
+      {/* ── Section 6: Industries we serve ── */}
       <section className="bento-sec">
         <div className="wrap">
           <Reveal className="s-head">
             <h2 className="s-title">
-              <span className="ink">Not just e-commerce.</span>
-              <span className="blue">Built for your industry.</span>
+              <span className="ink">Industries</span>
+              <span className="blue">we know best</span>
             </h2>
             <p className="s-sub">
-              The same method works wherever numbers are spread across tools. Each industry gets its own metrics, reports and AI summaries.
+              We work with any business that runs on data, and we know these three especially well: what they measure, which tools they use, and what slows them down.
             </p>
             <Link to="/industries" className="link s-action">
               See all industries <ArrowRight />
@@ -215,6 +259,70 @@ export default function Home() {
           </Reveal>
 
           <IndustryCards />
+        </div>
+      </section>
+
+      {/* ── Section 7: Why DataDams ── */}
+      <section className="cap-sec">
+        <div className="wrap">
+          <Reveal className="s-head">
+            <h2 className="s-title">
+              <span className="ink">Why businesses</span>
+              <span className="blue">choose DataDams</span>
+            </h2>
+          </Reveal>
+          <Stagger className="mods" gap={0.05}>
+            {WHY.map((w, i) => (
+              <motion.div key={w.title} className="mod" variants={item}>
+                <span className="num">0{i + 1}</span>
+                <h3>{w.title}</h3>
+                <p>{w.text}</p>
+              </motion.div>
+            ))}
+          </Stagger>
+        </div>
+      </section>
+
+      {/* ── Section 8: How we work ── */}
+      <section className="bento-sec">
+        <div className="wrap">
+          <Reveal className="s-head">
+            <h2 className="s-title">
+              <span className="ink">How we work,</span>
+              <span className="blue">step by step</span>
+            </h2>
+            <p className="s-sub">Every project, big or small, follows the same five clear steps.</p>
+            <Link to="/how-it-works" className="link s-action">
+              How we work <ArrowRight />
+            </Link>
+          </Reveal>
+          <Stagger className="svc-grid-cards steps five" gap={0.06}>
+            {PROCESS.map((p) => (
+              <motion.article key={p.code} className="svc-card" variants={item}>
+                <div>
+                  <span className="num">STEP {p.code}</span>
+                  <h2>{p.title}</h2>
+                  <p>{p.text}</p>
+                </div>
+              </motion.article>
+            ))}
+          </Stagger>
+        </div>
+      </section>
+
+      {/* ── Section 9: FAQ ── */}
+      <section className="cap-sec">
+        <div className="wrap">
+          <Reveal className="s-head">
+            <h2 className="s-title">
+              <span className="ink">Questions</span>
+              <span className="blue">we get asked</span>
+            </h2>
+            <Link to="/faq" className="link s-action">
+              All FAQs <ArrowRight />
+            </Link>
+          </Reveal>
+          <FaqList limit={5} />
         </div>
       </section>
 

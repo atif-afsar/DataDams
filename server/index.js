@@ -1,7 +1,7 @@
 // DataDams lead API
 // ─────────────────────────────────────────────────────────────
 // POST /api/lead  → validates the contact form, saves a backup copy
-// to leads.jsonl, and emails the lead to LEAD_TO (datadams032@gmail.com).
+// to leads.jsonl, and emails the lead to LEAD_TO (info@datadams.in).
 // GET  /api/health → { ok: true }
 //
 // Runs behind nginx (which serves the static site). Config via .env:
@@ -27,7 +27,7 @@ if (fs.existsSync(envFile)) {
 }
 
 const PORT = Number(process.env.PORT || 8787)
-const LEAD_TO = process.env.LEAD_TO || 'datadams032@gmail.com'
+const LEAD_TO = process.env.LEAD_TO || 'info@datadams.in'
 const SMTP_USER = process.env.SMTP_USER || ''
 const SMTP_PASS = (process.env.SMTP_PASS || '').replace(/\s+/g, '')
 const ALLOWED_ORIGIN = process.env.ALLOWED_ORIGIN || ''

@@ -5,6 +5,7 @@ import { SplitText, Reveal, Stagger, Marquee } from '../components/motion.jsx'
 import { item, EASE } from '../lib/anim.js'
 import { Tilt, SplitButton, Closing } from '../components/Blocks.jsx'
 import { industryBySlug } from '../data/content.js'
+import Picture from '../components/Picture.jsx'
 import usePageMeta from '../hooks/usePageMeta.js'
 
 /* Sample KPI card for one industry (figures are illustrative and labelled) */
@@ -60,6 +61,7 @@ export default function Industry({ slug }) {
 
       <section className="sec sm">
         <div className="wrap">
+          <Picture name={`industry-${ind.slug}`} alt={`DataDams for ${ind.name}`} className="pic-banner" ratio="21 / 9" eager />
           <Tilt><SamplePreview ind={ind} /></Tilt>
         </div>
       </section>

@@ -1,46 +1,45 @@
 // ─────────────────────────────────────────────────────────────
-// All website copy lives here.
+// Website copy: hero, navigation, the Data & GenAI Reports product
+// (steps, sample data, platforms) and INDUSTRIES.
+// Company-level copy (services, process, FAQ) is in ./company.js.
+// Legal pages are in ./legal.js.
 //
-// ONE MESSAGE, EVERY PAGE:
-//   DataDams connects the tools a business runs on, refines the
-//   raw data, and delivers a clear report for each platform plus
-//   one combined view of the numbers that matter (profit, revenue,
-//   margin), with plain-language AI summaries.
+// WHAT DATADAMS IS (keep every page consistent with it):
+//   DataDams is a technology company that helps businesses grow
+//   with data, software and AI. Four services: Data & GenAI Reports,
+//   Custom Software Development, AI Automation, IT Services.
+//   Industries we know best: E-commerce, SaaS, IT services firms.
 //   Tagline: Turn data into growth.
 //
-// INDUSTRIES (see INDUSTRIES below): E-commerce is the flagship.
-// SaaS and IT services use the same Connect → Refine → Report → Grow
-// method with their own sources, questions and reports. Add a new
-// industry by adding one object to INDUSTRIES: its page, route,
-// SEO entry, nav links and contact-form option are generated from it.
-//
-// Flow used everywhere (copy + diagrams): Connect → Refine → Report → Grow
+// Reporting product flow (copy + diagrams): Connect → Refine → Report → Grow
+// Project delivery flow (company.js PROCESS): Understand → Plan → Build → Launch → Support
 //
 // Sample figures: one fictional brand, last 30 days, INR. Every
 // e-commerce diagram reads from SAMPLE so the numbers agree across
 // pages. Each industry has its own labelled sample KPIs.
 // ─────────────────────────────────────────────────────────────
 
-export const CONTACT_EMAIL = 'datadams032@gmail.com' // business inbox for leads
+export const CONTACT_EMAIL = 'info@datadams.in' // official business email, shown across the site
 
 export const TAGLINE = 'Turn data into growth'
 
 export const NAV = [
+  { to: '/services', label: 'Services' },
   { to: '/industries', label: 'Industries' },
-  { to: '/how-it-works', label: 'How It Works' },
+  { to: '/how-it-works', label: 'How We Work' },
   { to: '/reports', label: 'Reports' },
-  { to: '/platforms', label: 'Platforms' },
   { to: '/about', label: 'About' },
 ]
 
 export const HERO = {
-  badges: ['DATA & GENAI REPORTS', 'E-COMMERCE · SAAS · IT SERVICES'],
+  badges: ['DATA · SOFTWARE · AI', 'E-COMMERCE · SAAS · IT SERVICES'],
   line1: 'Turn Data',
   line2: 'Into Growth.',
-  sub: 'DataDams connects the tools your business runs on (stores, marketplaces, billing, CRM, projects and ads), refines the raw data, and gives you a clear report for every platform, plus one clear view of how the business is really doing.',
-  cta: 'Get Your Free Data Check',
-  stackLabel: 'WORKS WITH THE PLATFORMS YOU ALREADY USE',
-  moreLabel: 'SaaS & IT services tools',
+  sub: 'DataDams is a technology company that helps businesses grow with data, software and AI. We turn scattered numbers into clear reports, build custom software, automate repetitive work with AI, and keep your IT running.',
+  cta: 'Get a Free Consultation',
+  secondary: 'Explore our services',
+  stackLabel: 'CONNECTS WITH THE TOOLS YOU ALREADY USE',
+  moreLabel: 'Stripe, HubSpot, Jira & more',
 }
 
 /* The four steps — used on Home, How It Works, and in the hero diagram */
@@ -200,15 +199,17 @@ export const PRINCIPLES = [
   { title: 'Accuracy First', text: 'Written rules for every metric, so a number means the same thing on every report.' },
   { title: 'Plain Language', text: 'Reports anyone on your team can read, without a data background.' },
   { title: 'Private by Default', text: 'Read-only access and strict separation between clients.' },
-  { title: 'Built for Your Industry', text: 'An online brand, a SaaS company and an IT services firm measure success differently. Each gets its own metrics and rules.' },
+  { title: 'Built for Your Industry', text: 'An online brand, a SaaS company and an IT services firm measure success differently. We build for how yours works.' },
 ]
 
+/* Contact form "What do you need?" — the four services, plus a free data check */
 export const ENQUIRY_TYPES = [
+  'Data & GenAI Reports',
+  'Custom Software Development',
+  'AI Automation',
+  'IT Services',
   'Free data check',
-  'Combined business view',
-  'Platform-wise reports',
-  'AI report summaries',
-  'Something else',
+  'Not sure yet',
 ]
 
 /* ─────────────────────────────────────────────────────────────
